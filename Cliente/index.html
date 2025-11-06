@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>EmojiManía</title>
+  <link rel="stylesheet" href="/Cliente/style.css" />
+</head>
+<body>
+  <div class="chat-container" id="chatApp">
+    <header class="chat-header">
+      <div class="brand">
+        <h1>EmojiManía <img src="/Cliente/resources/emoji.png" alt="emoji" class="tittle-emoji"></h1>
+      </div>
+      <div class="user-setup" aria-hidden="false">
+        <label for="username" class="visually-hidden">Nombre</label>    
+        <input id="username" placeholder="Tu nombre" maxlength="20" />  
+        <button id="setUser">Entrar</button>
+      </div>
+    </header>
+
+    <main class="chat-messages" id="messages" role="log" aria-live="polite"></main>
+
+    <footer class="chat-footer" aria-label="Enviar mensaje">
+      <div class="message-controls">
+        <div class="emoji-picker" id="emojiPicker" aria-hidden="false" title="Elegir emoji">
+          <!-- List of emojis to choose -->
+          <button class="emoji-btn" data-emoji="😀">😀</button>
+          <button class="emoji-btn" data-emoji="😂">😂</button>
+          <button class="emoji-btn" data-emoji="😍">😍</button>
+          <button class="emoji-btn" data-emoji="🔥">🔥</button>
+          <button class="emoji-btn" data-emoji="🎉">🎉</button>
+          <button class="emoji-btn" data-emoji="👍">👍</button>
+        </div>
+
+        <label for="messageInput" class="visually-hidden">Mensaje</label>
+        <input id="messageInput" type="text" placeholder="Escribe un mensaje o toca un emoji" autocomplete="off" />
+        <button id="sendBtn" class="send">Enviar</button>
+      </div>
+    </footer>
+  </div>
+  <!-- socket.io client -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/Cliente/script.js"> </script>
+</body>
+</html>
